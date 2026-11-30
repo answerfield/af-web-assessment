@@ -16,8 +16,8 @@
     "@angular/router": "^22.2.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
-    "@answerfield/angular": "0.1.0",
-    "@answerfield/bundle": "https://github.com/answerfield/af-format/releases/download/v0.1.0/answerfield-bundle-0.1.0.tgz"
+    "@answerfield/angular": "0.2.0",
+    "@answerfield/bundle": "https://github.com/answerfield/af-format/releases/download/v0.2.0/answerfield-bundle-0.2.0.tgz"
   },
   "devDependencies": {
     "@angular/build": "^22.2.2",

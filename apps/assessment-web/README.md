@@ -1,6 +1,6 @@
 # assessment-web
 
-Angular-Anwendung, die Testhefte der AF-Aufgabensprache im Browser durchführt. Der aktuelle Stand läuft **ohne Server**:
+Angular-Anwendung, die Testhefte in answerfield im Browser durchführt. Der aktuelle Stand läuft **ohne Server**:
 Antworten und Zustand bleiben im Browser, am Ende lassen sich die Ergebnisse als Datei herunterladen.
 
 ## Starten
@@ -47,7 +47,7 @@ fetch('bundles/index.json')            füllt die Auswahl auf dem Startbildschir
 fetch(<gewähltes Bundle>)              nach „Test starten“ → <af-booklet [bundle]="…">
 ```
 
-- Ein eigenes Testheft kompilierst du mit der CLI (`af compile … --no-feedback --out public/bundles/<ordner>`) und
+- Ein eigenes Testheft kompilierst du mit der CLI (`answerfield compile … --no-feedback --out public/bundles/<ordner>`) und
   startest die App neu. Bundles ohne Rückmeldungen liefern keine Lösungen aus.
 - Außer dem Beispiel steht `public/bundles/` in der `.gitignore`.
 - Der SHA-256 in `index.json` gehört zum ausgelieferten Bundle.
@@ -88,7 +88,7 @@ sowie das Protokoll von Testheft und Aufgaben.
 
 - Bundles kommen aus einer Aufgabenbank, nur nach Anmeldung und über signierte URLs; jede Sitzung bekommt ihr Testheft
   und ihr Bedarfsprofil zugewiesen.
-- Der SHA-256 aus `af compile` stellt sicher, dass genau das freigegebene Bundle ausgeführt wird.
+- Der SHA-256 aus `answerfield compile` stellt sicher, dass genau das freigegebene Bundle ausgeführt wird.
 - Antworten, Snapshots und Protokolle gehen regelmäßig an den Server; ohne Verbindung werden sie im Browser gepuffert und nachgereicht.
 
 Die App selbst ändert sich dabei kaum: Statt `bundles/index.json` fragt sie den Server; `<af-booklet>` bleibt gleich.

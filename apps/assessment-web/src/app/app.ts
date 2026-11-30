@@ -150,7 +150,8 @@ export class App {
             code: session.code, booklet: session.booklet, startedAt: session.startedAt, finishedAt: new Date().toISOString(),
             ...booklet.accommodations(),
             responses: booklet.responses(),
-            coding: booklet.coding(),
+            // with a separate coding the browser cannot code; `af code` codes the results with the coding file
+            ...(this.bundle()?.coding === 'separate' ? {} : { coding: booklet.coding() }),
             log: booklet.log()
         };
         session.finished = true;

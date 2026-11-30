@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, effect, inject, input, output, signal, untracked } from '@angular/core';
-import type { Bundle, CodingResult, ResponseSet } from '@answerfield/bundle';
+import type { Bundle, CodingFile, CodingResult, ResponseSet } from '@answerfield/bundle';
 import {
     mountBooklet, type AssetResolver, type BookletLog, type BookletPlayer, type BookletSnapshot, type BookletState, type ControlCommand,
     type NeedsProfile, type Theme
@@ -43,6 +43,8 @@ export class AfBooklet {
     readonly asset = input<AssetResolver>();
     /** Clock tick in milliseconds (0: no automatic ticking). */
     readonly tickInterval = input(1000);
+    /** Coding file for `coding()` if the bundle's coding is separate (`af compile --coding separate`). */
+    readonly codingFile = input<CodingFile>();
 
     /** Emits a resumable snapshot when mounted, on every relevant change and every 10 s while running. */
     readonly snapshotChange = output<BookletSnapshot>();
@@ -61,12 +63,12 @@ export class AfBooklet {
         inject(DestroyRef).onDestroy(() => this.player?.dispose());
         effect(onCleanup => {
             const bundle = this.bundle(), name = this.booklet(), profile = this.profile(), baseUrl = this.baseUrl(), asset = this.asset();
-            const scanScope = this.scanScope(), theme = this.theme(), tickInterval = this.tickInterval();
+            const scanScope = this.scanScope(), theme = this.theme(), tickInterval = this.tickInterval(), coding = this.codingFile();
             const restore = untracked(this.restore);
             const player = mountBooklet(this.host, bundle, name, {
                 profile, tickInterval,
                 ...(baseUrl !== undefined ? { baseUrl } : {}), ...(asset ? { asset } : {}), ...(scanScope ? { scanScope } : {}),
-                ...(theme ? { theme } : {}), ...(restore ? { restore } : {})
+                ...(theme ? { theme } : {}), ...(restore ? { restore } : {}), ...(coding ? { coding } : {})
             });
             this.player = player;
             const offs = [

@@ -167,6 +167,8 @@ export class Preview {
 
     readonly coding = computed<CodingResult | undefined>(() => {
         const responses = this.responses();
+        // a bundle with separate coding cannot code in the browser: the preview shows responses only
+        if (this.bundle().coding === 'separate') return undefined;
         return responses && responses.item === this.current()?.name ? codeResponses(this.bundle(), responses) : undefined;
     });
 

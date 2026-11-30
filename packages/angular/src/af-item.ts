@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, effect, inject, input, output, signal, untracked } from '@angular/core';
-import type { Bundle, ResponseSet, StateSnapshot } from '@answerfield/bundle';
+import type { Bundle, CodingFile, ResponseSet, StateSnapshot } from '@answerfield/bundle';
 import {
     mountItem, type AssetResolver, type ItemPlayer, type ItemState, type NeedsProfile, type ParamValues, type PracticeSummary,
     type Theme
@@ -36,6 +36,8 @@ export class AfItem {
     readonly coordinates = input(false);
     /** Practice mode: `check()` evaluates responses and shows results and feedback. */
     readonly practice = input(false);
+    /** Coding file for `coding()` if the bundle's coding is separate (`af compile --coding separate`). */
+    readonly codingFile = input<CodingFile>();
 
     /** Emits the responses when mounted and after every change. */
     readonly responsesChange = output<ResponseSet>();
@@ -58,10 +60,11 @@ export class AfItem {
         effect(onCleanup => {
             const bundle = this.bundle(), item = this.item(), profile = this.profile(), baseUrl = this.baseUrl(), asset = this.asset();
             const theme = this.theme(), practice = this.practice(), coordinates = this.coordinates(), params = this.params();
+            const coding = this.codingFile();
             const player = mountItem(this.host, bundle, item, {
                 profile, coordinates, practice,
                 ...(baseUrl !== undefined ? { baseUrl } : {}), ...(asset ? { asset } : {}), ...(theme ? { theme } : {}),
-                ...(params ? { params } : {}),
+                ...(params ? { params } : {}), ...(coding ? { coding } : {}),
                 ...(untracked(this.restore) ? { restore: untracked(this.restore) } : {})
             });
             this.player = player;
